@@ -93,6 +93,11 @@
                         <a href="event.html">Events</a>
 
                         <a href="contactus.html">Contact us</a>
+
+                        <button type="button" id="logoutBtn" class="logout-btn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Logout
+    </button>
         </ul>
     </nav>
 
@@ -127,8 +132,16 @@
 
                     <div class="mobile-auth">
 
-                        <a href="program.html" class="get-started-btn" >Get Started</a>
-                    </div>
+    <a href="program.html" class="get-started-btn">
+        Get Started
+    </a>
+
+    <button type="button" id="logoutBtn" class="logout-btn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Logout
+    </button>
+
+</div>
 
                 </nav>
 
@@ -617,9 +630,10 @@
         } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
 
         import {
-            getAuth,
-            onAuthStateChanged
-        } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+    getAuth,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 
 
         const firebaseConfig = {
@@ -644,6 +658,28 @@
         const app = initializeApp(firebaseConfig);
 
         const auth = getAuth(app);
+
+        // LOGOUT FUNCTIONALITY
+const logoutBtn = document.getElementById("logoutBtn");
+
+logoutBtn.addEventListener("click", async () => {
+
+    try {
+        await signOut(auth);
+
+        console.log("User logged out successfully.");
+
+        window.location.href = "login.html";
+
+    } catch (error) {
+
+        console.error("Logout error:", error.message);
+
+        alert("Unable to log out. Please try again.");
+
+    }
+
+});
 
 
         onAuthStateChanged(auth, function (user) {

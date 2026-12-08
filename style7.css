@@ -4049,3 +4049,25 @@ img.image-loaded {
     }
 
 }
+
+
+/* ================= DESKTOP LOGO ================= */
+
+@media (min-width: 1025px) {
+
+    /* White logo box */
+    .logo {
+        width: 115px;
+        height: 60px;
+        padding: 4px 6px;
+        margin-left: 50px;
+    }
+
+    /* Logo image */
+    #logo {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+}
