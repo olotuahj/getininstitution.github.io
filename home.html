@@ -660,47 +660,52 @@
         const auth = getAuth(app);
 
         // LOGOUT FUNCTIONALITY
-const logoutBtn = document.getElementById("logoutBtn");
+const logoutBtns = document.querySelectorAll(".logout-btn");
 
-logoutBtn.addEventListener("click", async () => {
+logoutBtns.forEach((button) => {
 
-    try {
-        await signOut(auth);
+    button.addEventListener("click", async () => {
 
-        console.log("User logged out successfully.");
+        try {
 
-        window.location.href = "login.html";
+            await signOut(auth);
 
-    } catch (error) {
+            console.log("User logged out successfully.");
 
-        console.error("Logout error:", error.message);
+            window.location.href = "login.html";
 
-        alert("Unable to log out. Please try again.");
+        } catch (error) {
 
-    }
+            console.error("Logout error:", error.message);
+
+            alert("Unable to log out. Please try again.");
+
+        }
+
+    });
 
 });
 
 
-        onAuthStateChanged(auth, function (user) {
+      onAuthStateChanged(auth, function (user) {
 
-            if (user) {
+    if (user) {
 
-                console.log("User is logged in.");
+        console.log("User is logged in.");
 
-                console.log("User UID:", user.uid);
+        console.log("User UID:", user.uid);
 
-                console.log("User email:", user.email);
+        console.log("User email:", user.email);
 
-            } else {
+    } else {
 
-                console.log("No user is currently logged in.");
+        console.log("Guest visitor accessing the website.");
 
-                window.location.href = "login.html";
+        // Allow visitors to access home.html without signing in.
 
-            }
+    }
 
-        });
+});
 
     </script>
 
